@@ -96,6 +96,7 @@ section.on{display:block}
 .b-star{background:rgba(255,168,200,.18);color:var(--pink);border:1px solid rgba(255,168,200,.35)}
 .b-warn{background:rgba(255,207,125,.16);color:var(--warm);border:1px solid rgba(255,207,125,.3)}
 .b-move{background:rgba(124,196,255,.15);color:var(--acc);border:1px solid rgba(124,196,255,.3)}
+.b-pass{background:rgba(120,220,160,.14);color:#8fe3b0;border:1px solid rgba(120,220,160,.32)}
 
 /* ---------- expenses ---------- */
 .tabs{display:flex;gap:6px;background:rgba(0,0,0,.28);padding:5px;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}
@@ -414,56 +415,65 @@ const DAYS=[
   {t:'17:15',x:'Lindenhof e Altstadt',n:'O mirante sobre o Limmat e as ruas medievais.'},
   {t:'18:30',x:'Bahnhofstrasse iluminada e jantar',n:'Fondue ou raclette no Niederdorf.'}]},
 
-{d:'2027-02-06',dow:'sáb',city:'Zurique',ttl:'Lucerna e o Monte Rigi',sub:'Bate-volta',stay:'Ibis Styles Zurich City Center',tz:TZ_EU,ev:[
-  {t:'08:00',x:'Trem para Lucerna · 1º dia do Swiss Travel Pass',b:'move',n:'45 min a 1h, 2 por hora. Chegada 08:50. O passe vale a partir de hoje 00:00 até 12/02 05:00 — nada para ativar, basta mostrar o PDF/QR + passaporte na fiscalização.'},
-  {t:'09:00',x:'Kapellbrücke e a Torre d\'Água',n:'A ponte de madeira coberta mais antiga da Europa, com painéis pintados no teto.'},
-  {t:'09:30',x:'Igreja dos Jesuítas e Altstadt',n:'A primeira igreja barroca da Suíça. Depois a Spreuerbrücke, mais tranquila.'},
-  {t:'10:30',x:'Muralha Musegg e Monumento do Leão',n:'Torres fechadas no inverno, mas a caminhada externa vale. Mark Twain chamou o leão de "a pedra mais triste e comovente do mundo".'},
-  {t:'11:00',x:'Orla do lago e passeio de barco',b:'star',n:'A poucos passos da Kapellbrücke, os cais do Vierwaldstättersee — o Lago dos Quatro Cantões — com o Pilatus ao fundo. Um cruzeiro curto pelo lago está incluído no Swiss Travel Pass, mas no inverno os horários da SGV são reduzidos: confira a grade no dia. Se os barcos estiverem operando, dá para subir o Rigi pelo lado mais bonito, de barco até Vitznau e depois a cremalheira.'},
-  {t:'11:45',x:'Almoço no centro'},
-  {t:'13:00',x:'Monte Rigi',b:'star',n:'Trem até Arth-Goldau (30 min) + cremalheira (35 min). Vista de 360° sobre 13 lagos. Roda o ano todo e é grátis com o Swiss Travel Pass. Substitui o Pilatus, cuja cremalheira fecha no inverno.'},
-  {t:'16:00',x:'Descer antes de escurecer',n:'Plano B se o tempo fechar: Museu Suíço dos Transportes ou Coleção Rosengart (Picasso e Klee).'},
-  {t:'18:30',x:'Volta a Zurique e jantar'}]},
+{d:'2027-02-06',dow:'sáb',city:'Zurique',ttl:'Lucerna e o Monte Rigi',sub:'Volta completa: barco, cremalheira e trem',stay:'Ibis Styles Zurich City Center',tz:TZ_EU,ev:[
+  {t:'08:00',x:'Trem para Lucerna · 1º dia do Swiss Travel Pass',b:'move',p:'incluído',n:'45 min a 1h, 2 por hora. Chegada 08:50. O passe vale a partir de hoje 00:00 até 12/02 05:00 — nada para ativar, basta mostrar o PDF/QR + passaporte na fiscalização.'},
+  {t:'08:50',x:'Kapellbrücke e a Torre d\'Água',n:'A ponte de madeira coberta mais antiga da Europa, com painéis pintados no teto.'},
+  {t:'09:20',x:'Igreja dos Jesuítas, Spreuerbrücke e Altstadt',n:'A primeira igreja barroca da Suíça. A Spreuerbrücke é mais tranquila que a Kapellbrücke.'},
+  {t:'10:00',x:'Muralha Musegg e Monumento do Leão',p:'museus grátis',n:'Torres fechadas no inverno, mas a caminhada externa vale. Mark Twain chamou o leão de "a pedra mais triste e comovente do mundo". Colados ao leão: o Bourbaki Panorama e o Jardim das Geleiras, ambos com entrada grátis pelo passe — 20–30 min no Bourbaki se sobrar tempo.'},
+  {t:'10:50',x:'Lanche para o Rigi',n:'Coop ou Migros da estação. Piquenique na neve no topo sai muito mais barato que o restaurante do Rigi Kulm.'},
+  {t:'11:12',x:'Barco Luzern → Vitznau',b:'star',p:'incluído',n:'Cais 1, em frente à estação. ~1h pelo Lago dos Quatro Cantões com o Pilatus ao fundo. No inverno passado os barcos saíam às 09:12, 10:12, 11:12 e 14:12 — conferir a grade de fev/2027 no app SBB. Todo barco tem conexão com a cremalheira em Vitznau. Se os barcos não estiverem operando: trem até Arth-Goldau e subir e descer pelo mesmo lado.'},
+  {t:'12:15',x:'Cremalheira Vitznau → Rigi Kulm',b:'star',p:'incluído',n:'A primeira ferrovia de montanha da Europa (1871), ~30 min. Vista de 360° sobre 13 lagos. Roda o ano todo e é grátis com o passe — substitui o Pilatus, cuja cremalheira fecha no inverno. Plano B com tempo fechado: Museu Suíço dos Transportes (50% com o passe) ou Coleção Rosengart (grátis).'},
+  {t:'14:30',x:'Descer pelo outro lado · Rigi Kulm → Arth-Goldau',b:'move',p:'incluído',n:'~40 min. Em Arth-Goldau pegar direto o trem para Zurique (~1h) — não precisa voltar a Lucerna. Subir por Vitznau e descer por Arth-Goldau mostra os dois lados da montanha sem pagar nada a mais.'},
+  {t:'16:30',x:'Chegada em Zurique HB'},
+  {t:'17:00',x:'Polybahn até a Polyterrasse',p:'incluído',n:'O funicular vermelho sai da Central, 5 min a pé do hotel. Mirante da ETH sobre a cidade, os telhados e o lago ao entardecer — o sol se põe ~17:35.'},
+  {t:'18:30',x:'Jantar em Zurique'}]},
 
-{d:'2027-02-07',dow:'dom',city:'Interlaken',ttl:'Zurique → Interlaken',sub:'Lauterbrunnen à tarde',stay:'Hotel Bernerhof · Bahnhofstrasse 16, Interlaken',tz:TZ_EU,ev:[
-  {t:'09:30',x:'Check-out e trem para Interlaken',b:'move',n:'~2h via Bern, 1 por hora.'},
-  {t:'12:00',x:'Chegada · Hotel Bernerhof',b:'warn',n:'Desembarcar em Interlaken WEST, não em Ost — o hotel fica ao lado da estação West.'},
-  {t:'14:00',x:'Lauterbrunnen',n:'20 min de trem de Interlaken Ost. O vale das 72 cachoeiras entre paredões de 400 m. No inverno a Staubbachfall aparece parcialmente congelada.'},
-  {t:'16:15',x:'Höheweg e Höhematte',n:'O gramado com vista para Jungfrau, Eiger e Mönch.'},
-  {t:'18:00',x:'Check-in e jantar',b:'warn',n:'Checar as webcams da jungfrau.ch e a previsão — a decisão de amanhã depende disso.'}]},
+{d:'2027-02-07',dow:'dom',city:'Interlaken',ttl:'Zurique → Interlaken',sub:'Luzern–Interlaken Express e Mürren',stay:'Hotel Bernerhof · Bahnhofstrasse 16, Interlaken',tz:TZ_EU,ev:[
+  {t:'09:00',x:'Check-out e trem Zurique → Lucerna',b:'move',p:'incluído',n:'~45 min. Em Lucerna, trocar para o Luzern–Interlaken Express — mesmo passe, sem reserva obrigatória.'},
+  {t:'10:06',x:'Luzern–Interlaken Express',b:'star',p:'incluído',n:'~1h50 pelo passo de Brünig: o lago de Lungern no inverno, a subida com cremalheira e o Lago de Brienz no final. Saídas de hora em hora às :06. São ~45 min a mais que o trajeto via Bern, mas é um trem panorâmico sem custo extra. Chega em Interlaken OST.'},
+  {t:'11:58',x:'Interlaken Ost → West · Hotel Bernerhof',b:'warn',n:'Qualquer trem sentido Spiez/Bern, 1 parada (3 min) — o hotel fica ao lado da estação West. Deixar as malas e almoçar.'},
+  {t:'13:00',x:'Trem para Lauterbrunnen',b:'move',p:'incluído',n:'Voltar a Interlaken Ost e seguir para Lauterbrunnen, 20 min. O vale das 72 cachoeiras entre paredões de 400 m.'},
+  {t:'13:30',x:'Lauterbrunnen → Grütschalp → Mürren',b:'star',p:'incluído',n:'Teleférico de 4 min em frente à estação + trenzinho de 12 min pela encosta, com o Eiger, o Mönch e a Jungfrau à frente. Mürren é uma vila sem carros pendurada no penhasco, 800 m acima do vale. Tudo coberto pelo passe.'},
+  {t:'14:00',x:'Mürren a pé',n:'Uma hora pela vila e pelos mirantes sobre o vale. Café com vista para o trio de montanhas.'},
+  {t:'15:15',x:'Descer por Gimmelwald → Stechelberg',b:'move',p:'incluído',n:'Teleférico por outro caminho, também incluído, depois ônibus de Stechelberg até Lauterbrunnen (incluído).'},
+  {t:'16:00',x:'Staubbachfall',n:'A cachoeira de 297 m, parcialmente congelada no inverno, a 5 min a pé da estação de Lauterbrunnen.'},
+  {t:'17:00',x:'Volta a Interlaken · Höheweg e Höhematte',n:'O gramado com vista para Jungfrau, Eiger e Mönch nos últimos minutos de luz.'},
+  {t:'18:30',x:'Jantar',b:'warn',n:'Checar as webcams da jungfrau.ch e a previsão — a decisão de amanhã depende disso.'}]},
 
 {d:'2027-02-08',dow:'seg',city:'Interlaken',ttl:'Jungfraujoch · Top of Europe',sub:'Só com céu limpo',stay:'Hotel Bernerhof, Interlaken',tz:TZ_EU,ev:[
-  {t:'07:30',x:'Interlaken Ost → Grindelwald → Eiger Express',b:'move',n:'Gôndola de 15 min até Eigergletscher, depois trem até o topo.'},
-  {t:'09:45',x:'Jungfraujoch · 3.454 m',b:'star',n:'Mirante Sphinx, Palácio de Gelo, Plateau na neve e a geleira Aletsch, a maior dos Alpes. Reservar 2h30–3h. Vai fazer -15 a -20 °C com vento: luva, gorro e óculos de sol são obrigatórios.'},
-  {t:'13:00',x:'Descer pelo outro caminho',n:'Kleine Scheidegg → Wengen → Lauterbrunnen. Paisagem completamente diferente da subida, mesmo bilhete.'},
+  {t:'07:30',x:'Interlaken Ost → Grindelwald Terminal',b:'move',p:'incluído',n:'O trecho até Grindelwald é grátis com o passe; o desconto de 25% vale de Grindelwald Terminal para cima. No site jungfrau.ch, comprar o bilhete a partir de Grindelwald Terminal (ou Wengen) e marcar o Swiss Travel Pass — não pagar o trecho que já está coberto. Gôndola Eiger Express de 15 min até Eigergletscher, depois o trem até o topo.'},
+  {t:'09:45',x:'Jungfraujoch · 3.454 m',b:'star',p:'25%',n:'Mirante Sphinx, Palácio de Gelo, Plateau na neve e a geleira Aletsch, a maior dos Alpes. Reservar 2h30–3h. Vai fazer -15 a -20 °C com vento: luva, gorro e óculos de sol são obrigatórios.'},
+  {t:'13:00',x:'Descer pelo outro caminho',p:'incluído',n:'Kleine Scheidegg → Wengen → Lauterbrunnen. Paisagem completamente diferente da subida, mesmo bilhete; de Wengen para baixo é passe puro. Wengen vale uma parada de 30 min.'},
   {t:'16:00',x:'Volta a Interlaken',n:'É o passeio mais caro da viagem (~CHF 160/pessoa com passe). Num dia nublado, você paga isso para ver névoa — nesse caso troque com o dia 09.'}]},
 
 {d:'2027-02-09',dow:'ter',city:'Interlaken',ttl:'Grindelwald-First',sub:'Dia reserva contra mau tempo',stay:'Hotel Bernerhof, Interlaken',tz:TZ_EU,ev:[
-  {t:'08:30',x:'Interlaken → Grindelwald → teleférico First',b:'move'},
-  {t:'10:00',x:'First Cliff Walk',n:'Passarela suspensa no paredão com vista para o Eiger. No inverno o forte daqui é o trenó de First até Bort: 3 km de descida, barato e divertidíssimo.'},
-  {t:'13:00',x:'Almoço em Grindelwald',n:'Vila alpina clássica.'},
-  {t:'15:00',x:'Volta',n:'Alternativas para hoje: Schilthorn/Mürren (vista frontal do trio Eiger–Mönch–Jungfrau, cenário de 007) ou Bern, a 50 min de trem.'},
+  {t:'08:30',x:'Interlaken → Grindelwald → teleférico First',b:'move',p:'50%',n:'Trem até Grindelwald incluído; teleférico First com 50% de desconto na bilheteria, mostrando o passe e o passaporte.'},
+  {t:'10:00',x:'First Cliff Walk',n:'Passarela suspensa no paredão com vista para o Eiger, sem custo extra lá em cima. No inverno o forte daqui é o trenó de First até Bort: 3 km de descida, barato e divertidíssimo (aluguel do trenó pago à parte).'},
+  {t:'13:00',x:'Almoço em Grindelwald',p:'museu grátis',n:'Vila alpina clássica. O Museu de Grindelwald é grátis com o passe.'},
+  {t:'15:00',x:'Volta',n:'Alternativas para hoje, todas com o passe: Schilthorn (vista frontal do trio Eiger–Mönch–Jungfrau, cenário de 007 — subida até Mürren grátis, Mürren → topo ~CHF 46 ida e volta com o passe); Thun (trem incluído e o Castelo de Thun grátis); ou Bern, a 50 min, com museus incluídos.'},
   {t:'18:00',x:'Arrumar as malas',b:'warn',n:'Os três próximos dias são de mudança diária com trem cedo.'}]},
 
 {d:'2027-02-10',dow:'qua',city:'Zermatt',ttl:'Zermatt e o Gornergrat',sub:'O dia do Matterhorn 💍',stay:'Hotel Adonis · Luchernstrasse 31, Zermatt',tz:TZ_EU,ev:[
-  {t:'08:30',x:'Interlaken → Spiez → Visp → Zermatt',b:'move',n:'~2h10, 1 por hora. Zermatt não tem carros: chega-se só de trem.'},
+  {t:'08:30',x:'Interlaken West → Spiez → Visp → Zermatt',b:'move',p:'incluído',n:'~2h10, 1 por hora. Zermatt não tem carros: chega-se só de trem. Embarcar na própria estação West, ao lado do hotel.'},
   {t:'10:45',x:'Hotel Adonis · deixar malas',n:'Almoço leve.'},
-  {t:'12:00',x:'Gornergrat · 3.089 m',b:'star',n:'33 min de cremalheira, saídas a cada 24 min. O Matterhorn de frente, a geleira de Gorner e 29 picos acima de 4.000 m. Sentar do lado DIREITO na subida. 50% de desconto com o Swiss Travel Pass.'},
+  {t:'12:00',x:'Gornergrat · 3.089 m',b:'star',p:'50%',n:'33 min de cremalheira, saídas a cada 24 min. O Matterhorn de frente, a geleira de Gorner e 29 picos acima de 4.000 m. Sentar do lado DIREITO na subida. Escolher só esta montanha hoje — o Matterhorn Glacier Paradise (também 50%) não cabe no mesmo dia.'},
   {t:'15:00',x:'Descida e vila de Zermatt',n:'Bahnhofstrasse, a igreja e o cemitério dos alpinistas — as lápides de quem morreu tentando o Matterhorn.'},
+  {t:'15:30',x:'Matterhorn Museum · Zermatlantis',p:'grátis',n:'Na praça da igreja, ao lado do cemitério. No inverno abre à tarde, a partir das 15h. A corda partida da primeira escalada, em 1865. Entrada grátis com o passe.'},
   {t:'17:00',x:'Kirchbrücke ao anoitecer',b:'star',n:'A ponte sobre o rio com o Matterhorn ao fundo e o vilarejo iluminado. Este é o único momento da viagem com o Matterhorn de perto — o Glacier Express sai às 07:50 amanhã. Comprar HOJE o lanche e a água do trem: de manhã cedo o comércio ainda pode estar fechado.'},
   {t:'19:00',x:'Jantar em Zermatt'}]},
 
 {d:'2027-02-11',dow:'qui',city:'St. Moritz',ttl:'Glacier Express',sub:'Trem 920 · 07:50 → 15:36',stay:'Hotel Piz · Via dal Bagn 6, St. Moritz',tz:TZ_EU,ev:[
   {t:'06:45',x:'Café e check-out cedo',b:'warn',n:'Conferir na véspera o horário do café do Hotel Adonis; se abrir tarde, pedir algo para levar. Estação a ~10 min a pé: sair do hotel às 07:20 e estar na plataforma às 07:35. Levar: Swiss Travel Pass + confirmação da reserva + passaporte. Lanche e água comprados ontem: o almoço a bordo custa ~CHF 47/pessoa e levar o próprio é totalmente aceito.'},
-  {t:'07:50',x:'Glacier Express 920 · Zermatt → St. Moritz',b:'star',n:'Carro 34, 2ª classe panorâmica, assentos 24–27 (os 4 juntos). Reserva 3039274-1 · pedido 2300276477 · CHF 54/pessoa. O "trem express mais lento do mundo": 291 km, 291 pontes, 91 túneis. A reserva NÃO é bilhete — o trecho é coberto pelo Swiss Travel Pass. Reserva não pode ser alterada nem reembolsada. Refeição a bordo só com pedido até 48h antes (sales@panoramic-gourmet.ch).'},
+  {t:'07:50',x:'Glacier Express 920 · Zermatt → St. Moritz',b:'star',p:'incluído',n:'Carro 34, 2ª classe panorâmica, assentos 24–27 (os 4 juntos). Reserva 3039274-1 · pedido 2300276477 · CHF 54/pessoa. O "trem express mais lento do mundo": 291 km, 291 pontes, 91 túneis. A reserva NÃO é bilhete — o trecho é coberto pelo Swiss Travel Pass. Reserva não pode ser alterada nem reembolsada. Refeição a bordo só com pedido até 48h antes (sales@panoramic-gourmet.ch).'},
   {t:'10:30',x:'Oberalp Pass · 2.033 m (aprox.)',n:'No caminho ainda: Andermatt, o desfiladeiro do Reno (o Grand Canyon suíço) e Chur, a cidade mais antiga da Suíça.'},
-  {t:'15:36',x:'Chegada em St. Moritz',b:'warn',n:'Hotel Piz a ~10 min. Atenção: a recepção fecha às 23h.'},
-  {t:'16:30',x:'Lago congelado ao pôr do sol e jantar',n:'Com a chegada mais cedo, ainda dá para pegar o fim da luz do dia no Lej da San Murezzan. St. Moritz é caríssima — jantar simples ou compras no Coop resolve bem. É no lago congelado que acontecem o polo e as corridas de cavalo na neve.'}]},
+  {t:'15:36',x:'Chegada em St. Moritz · Hotel Piz',b:'warn',p:'incluído',n:'O passe ainda vale hoje: o ônibus local até a Via dal Bagn é grátis. Check-in e deixar as malas. Atenção: a recepção fecha às 23h.'},
+  {t:'16:30',x:'Muottas Muragl ao pôr do sol',b:'star',p:'trem incluído',n:'Último uso do passe: trem RhB St. Moritz → Punt Muragl, ~10 min, ida e volta incluídas (conferir o próximo trem no app SBB). O funicular é pago à parte, sem desconto do passe; saídas às :15 e :45 e, no inverno, roda até as 23h. No topo, a vista clássica dos lagos da Engadina e do maciço do Bernina com o sol se pondo ~17:40. Quinta-feira tem a trilha das lanternas (de terça a quinta, do anoitecer às 21h, se o tempo deixar). Se o céu estiver fechado, trocar pelo lago congelado e tentar amanhã cedo — aí o trem é pago.'},
+  {t:'19:00',x:'Descer e jantar simples',n:'St. Moritz é caríssima — jantar simples ou compras no Coop resolvem bem.'}]},
 
 {d:'2027-02-12',dow:'sex',city:'Milão',ttl:'Bernina Express → Milão',sub:'Manhã em St. Moritz · Bernina às 15:30',stay:'NYX Milan by Leonardo · Piazza IV Novembre 3',tz:TZ_EU,ev:[
-  {t:'08:30',x:'Café da manhã e o lago congelado',n:'Buffet incluído no Hotel Piz. Depois, a volta a pé pelo Lej da San Murezzan: plana, ~1h, grátis.'},
+  {t:'08:30',x:'Café da manhã e o lago congelado',n:'Buffet incluído no Hotel Piz. Depois, a volta a pé pelo Lej da San Murezzan: plana, ~1h, grátis. É no lago congelado que acontecem o polo e as corridas de cavalo na neve.'},
   {t:'10:30',x:'Check-out · malas guardadas na recepção',n:'Check-out até as 11h. Pedir para deixar a bagagem até a tarde — o trem só sai às 15:30.'},
-  {t:'11:00',x:'Muottas Muragl (opcional, só com céu aberto)',n:'Trem RhB St. Moritz → Punt Muragl (~10 min — o passe já expirou hoje às 05:00, comprar o bilhete no app SBB) + funicular de 10 min, saídas às :15 e :45. A vista clássica dos lagos da Engadina e do maciço do Bernina; o terraço abre ao meio-dia. O funicular não tem desconto do passe — conferir o preço no guichê. Plano B gratuito: St. Moritz Dorf, a torre inclinada e a Via Serlas.'},
+  {t:'11:00',x:'St. Moritz Dorf a pé',n:'A torre inclinada, a Via Serlas e o mirante sobre o lago — tudo grátis, sem transporte. O passe expirou hoje às 05:00: só pegar trem se Muottas Muragl ficou para hoje por causa do tempo (bilhete St. Moritz → Punt Muragl no app SBB).'},
   {t:'13:00',x:'Almoço',n:'Coop ou Migros para economizar e comprar lanche e água para o trem — a bordo só aceitam cartão.'},
   {t:'14:30',x:'Buscar as malas e ir para a estação',b:'warn',n:'Estar na plataforma às 15:10. A reserva NÃO é bilhete e o Swiss Travel Pass já expirou (12/02 05:00): levar os 4 bilhetes St. Moritz → Tirano comprados pela William Viagens + a confirmação da reserva + passaporte.'},
   {t:'15:30',x:'Bernina Express 975 · St. Moritz → Tirano',b:'star',n:'Carro 13, 2ª classe panorâmica. Deise e Luciano: assentos 51–52. Guilherme e Brenda: 53 e 58. Ospizio Bernina a 2.253 m entre lagos congelados, Alp Grüm com a geleira Palü e, já no fim da tarde, o viaduto helicoidal de Brusio, onde o trem dá uma volta completa sobre si mesmo. Reserva não pode ser alterada nem reembolsada.'},
@@ -569,7 +579,7 @@ const PHRASES={
  list:[['Buongiorno','bon-DJOR-no','Bom dia'],['Grazie mille','GRA-tsie MI-le','Muito obrigado'],['Per favore','per fa-VO-re','Por favor'],['Scusi','SKU-zi','Com licença'],['Parla inglese?','PAR-la in-GLE-ze','Você fala inglês?'],['Il conto, per favore','il KON-to per fa-VO-re','A conta, por favor'],['Quanto costa?','KUAN-to KOS-ta','Quanto custa?'],['Un tavolo per quattro','un TA-vo-lo per KUA-tro','Uma mesa para quatro'],['Vorrei un vino rosso','vo-RÊI un VI-no RO-so','Queria um vinho tinto'],['Dov\'è la stazione?','do-VÊ la sta-TSIO-ne','Onde fica a estação?'],['Uscita','u-SHI-ta','Saída'],['Arrivederci','a-ri-ve-DER-tchi','Até logo']]}
 };
 
-const REFS=[['Sanduíche no Coop/Migros','CHF 10'],['Prato em restaurante suíço','CHF 32'],['Café expresso','CHF 4,50'],['Cerveja em Bruxelas','EUR 5'],['Waffle belga na rua','EUR 4'],['Gornergrat (com passe)','CHF 66'],['Jungfraujoch (com passe)','CHF 160'],['Lindt Home of Chocolate','CHF 17'],['Terraços do Duomo','EUR 17'],['Pizza/massa em Milão','EUR 14'],['Trenord Tirano→Milão','EUR 13']];
+const REFS=[['Sanduíche no Coop/Migros','CHF 10'],['Prato em restaurante suíço','CHF 32'],['Café expresso','CHF 4,50'],['Cerveja em Bruxelas','EUR 5'],['Waffle belga na rua','EUR 4'],['Gornergrat (com passe)','CHF 66'],['Jungfraujoch (com passe)','CHF 160'],['Schilthorn de Mürren (com passe)','CHF 46'],['Lindt Home of Chocolate','CHF 17'],['Terraços do Duomo','EUR 17'],['Pizza/massa em Milão','EUR 14'],['Trenord Tirano→Milão','EUR 13']];
 
 /* =========================================================
    2. ESTADO
@@ -683,6 +693,7 @@ function renderDays(){
       '<div class="dbody">'+d.ev.map(e=>
         '<div class="ev"><time>'+e.t+'</time><div class="grow"><p>'+e.x+
         (e.b==='star'?'<span class="badge b-star">destaque</span>':e.b==='warn'?'<span class="badge b-warn">atenção</span>':e.b==='move'?'<span class="badge b-move">deslocamento</span>':'')+
+        (e.p?'<span class="badge b-pass">🎫 '+e.p+'</span>':'')+
         '</p>'+(e.n?'<small>'+e.n+'</small>':'')+'</div></div>').join('')+
       '<div class="small muted" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)">🛏️ '+d.stay+'</div></div></div>';
   }).join('');
